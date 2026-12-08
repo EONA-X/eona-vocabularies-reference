@@ -33,4 +33,21 @@ for f in eonax-odrl-profile-shapes/tests/violating/*.jsonld; do
     echo "ok   violates   $f"
   fi
 done
+# Profile graph fixtures (eox-policy:enforcedOn, eox-policy:minConnectorVersion), Turtle.
+for f in eonax-odrl-profile-shapes/tests/profile/conforming/*.ttl; do
+  if out=$(pyshacl -w -s "$shapes" -df turtle "$f" 2>&1); then echo "ok   conforms   $f"
+  else echo "FAIL conforms   $f"; echo "$out" | sed 's/^/     /'; status=1; fi
+done
+for f in eonax-odrl-profile-shapes/tests/profile/violating/*.ttl; do
+  expect=$(head -1 "${f%.ttl}.expect")
+  if out=$(pyshacl -w -s "$shapes" -df turtle "$f" 2>&1); then
+    echo "FAIL violates   $f (conforms)"; status=1
+  elif ! grep -qF -- "$expect" <<<"$out"; then
+    echo "FAIL violates   $f (no \"$expect\" in the report)"; echo "$out" | sed 's/^/     /'; status=1
+  else echo "ok   violates   $f"; fi
+done
+# The newest profile must conform to its own shapes.
+profile=$(ls -d eonax-odrl-profile/v*/ | sort -V | tail -1)ontology.ttl
+if out=$(pyshacl -w -s "$shapes" -df turtle "$profile" 2>&1); then echo "ok   conforms   $profile"
+else echo "FAIL conforms   $profile"; echo "$out" | sed 's/^/     /'; status=1; fi
 exit $status

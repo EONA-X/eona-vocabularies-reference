@@ -1,0 +1,10 @@
+@prefix eox-policy: <https://eona-x.eu/vocabulary/odrl-profile#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+eox-policy: a owl:Ontology ; owl:versionIRI <https://eona-x.eu/vocabulary/odrl-profile/v0.0.9#> ; eox-policy:minConnectorVersion "0.18.1" .
+
+eox-policy:Membership a odrl:LeftOperand ; eox-policy:enforcedOn odrl:Permission, odrl:Prohibition, odrl:Duty .
+odrl:use a odrl:Action ; eox-policy:enforcedOn odrl:Permission .
