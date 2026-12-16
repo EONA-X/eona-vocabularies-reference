@@ -1,0 +1,334 @@
+@base <https://w3id.org/semantic-hub/> .
+@prefix eoxreq: <https://eona-x.eu/vocabulary/sh-requirements-eona-x/v0.1.0#> .
+@prefix shreq: <ontology/sh-requirements-profile/v0.1.0#> .
+@prefix req: <vocabulary/sh-requirements/v0.1.0#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix cccev: <http://data.europa.eu/m8g/> .
+@prefix oslc_rm: <http://open-services.net/ns/rm#> .
+@prefix status: <http://publications.europa.eu/resource/authority/concept-status/> .
+
+# Imported from SH_RequirementsList.xlsx (sheet "EONA-X SH requirements list"). Edit by merge request.
+
+eoxreq:
+    a owl:Ontology ;
+    owl:versionInfo "0.1.0" ;
+    dct:title "EONA-X Semantic Hub requirements"@en ;
+    dct:publisher shreq:EonaX .
+
+eoxreq:EonaXSemanticHubRequirements
+    a oslc_rm:RequirementCollection ;
+    dct:title "EONA-X Semantic Hub requirements"@en ;
+    dct:publisher shreq:EonaX ;
+    oslc_rm:elaborates req:SemanticHubRequirements ;
+    oslc_rm:uses eoxreq:REQ-101, eoxreq:REQ-102, eoxreq:REQ-103, eoxreq:REQ-104, eoxreq:REQ-105, eoxreq:REQ-106, eoxreq:REQ-107, eoxreq:REQ-108, eoxreq:REQ-109, eoxreq:REQ-110, eoxreq:REQ-111, eoxreq:REQ-112, eoxreq:REQ-113, eoxreq:REQ-114, eoxreq:REQ-115, eoxreq:REQ-116, eoxreq:REQ-117, eoxreq:REQ-118, eoxreq:REQ-119, eoxreq:REQ-120, eoxreq:REQ-121, eoxreq:REQ-122, eoxreq:REQ-123 .
+
+eoxreq:REQ-101
+    a cccev:Requirement ;
+    dct:identifier "REQ-101" ;
+    skos:prefLabel "model metadata"@en ;
+    dct:description "The SH should be a DCAT-ADMS catalogue of semantic assets."@en ;
+    dct:type shreq:CAT002 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-012, req:REQ-038 .
+
+eoxreq:REQ-102
+    a cccev:Requirement ;
+    dct:identifier "REQ-102" ;
+    skos:prefLabel "Separated metadata file"@en ;
+    dct:description "A semantic asset should be described by a metadata file modeled in DCAT-ADMS."@en ;
+    dct:type shreq:CAT002 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-038 .
+
+eoxreq:REQ-103
+    a cccev:Requirement ;
+    dct:identifier "REQ-103" ;
+    skos:prefLabel "Asset type list"@en ;
+    dct:description "The SH should host the following types of semantic assets:"@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-004 ;
+    cccev:hasRequirement eoxreq:REQ-103-1, eoxreq:REQ-103-2, eoxreq:REQ-103-3, eoxreq:REQ-103-4, eoxreq:REQ-103-5, eoxreq:REQ-103-6, eoxreq:REQ-103-7, eoxreq:REQ-103-8 .
+
+eoxreq:REQ-103-1
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-1" ;
+    skos:prefLabel "Controlled vocabulary (SKOS)"@en ;
+    dct:description "The SH should host semantic assets of type controlled vocabulary (SKOS)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:ControlledVocabulary .
+
+eoxreq:REQ-103-2
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-2" ;
+    skos:prefLabel "Code list"@en ;
+    dct:description "The SH should host semantic assets of type code list."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:CodeList .
+
+eoxreq:REQ-103-3
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-3" ;
+    skos:prefLabel "Taxonomy (SKOS)"@en ;
+    dct:description "The SH should host semantic assets of type taxonomy (SKOS)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:Taxonomy .
+
+eoxreq:REQ-103-4
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-4" ;
+    skos:prefLabel "Ontology (OWL)"@en ;
+    dct:description "The SH should host semantic assets of type ontology (OWL)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:Ontology .
+
+eoxreq:REQ-103-5
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-5" ;
+    skos:prefLabel "Shapes (SHACL)"@en ;
+    dct:description "The SH should host semantic assets of type shapes (SHACL)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:Shapes .
+
+eoxreq:REQ-103-6
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-6" ;
+    skos:prefLabel "Dataset profile"@en ;
+    dct:description "The SH should host semantic assets of type dataset profile."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:DatasetProfile .
+
+eoxreq:REQ-103-7
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-7" ;
+    skos:prefLabel "Mapping (RML)"@en ;
+    dct:description "The SH should host semantic assets of type mapping (RML)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:Mapping .
+
+eoxreq:REQ-103-8
+    a cccev:Requirement ;
+    dct:identifier "REQ-103-8" ;
+    skos:prefLabel "Crosswalk (SKOS)"@en ;
+    dct:description "The SH should host semantic assets of type crosswalk (SKOS)."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    shreq:requiresAssetType shreq:Crosswalk .
+
+eoxreq:REQ-104
+    a cccev:Requirement ;
+    dct:identifier "REQ-104" ;
+    skos:prefLabel "URI consistency"@en ;
+    dct:description "EONA-X semantic asset URIs should follow a specified convention."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-005, req:REQ-024 .
+
+eoxreq:REQ-105
+    a cccev:Requirement ;
+    dct:identifier "REQ-105" ;
+    skos:prefLabel "Git hosting"@en ;
+    dct:description "A semantic asset is hosted on Git following a convention (tree directory, naming, …)."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    oslc_rm:elaborates req:REQ-003, req:REQ-006 .
+
+eoxreq:REQ-106
+    a cccev:Requirement ;
+    dct:identifier "REQ-106" ;
+    skos:prefLabel "Dual-faced service"@en ;
+    dct:description "The SH should be dual-faced: human and machine."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-008, req:REQ-014 .
+
+eoxreq:REQ-107
+    a cccev:Requirement ;
+    dct:identifier "REQ-107" ;
+    skos:prefLabel "SPARQL accessibility"@en ;
+    dct:description "The SH should have a SPARQL endpoint."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-027, req:REQ-028 .
+
+eoxreq:REQ-108
+    a cccev:Requirement ;
+    dct:identifier "REQ-108" ;
+    skos:prefLabel "RDF Serialization Negotiation"@en ;
+    dct:description "A semantic asset should be exportable to multiple serializations."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-009 .
+
+eoxreq:REQ-109
+    a cccev:Requirement ;
+    dct:identifier "REQ-109" ;
+    skos:prefLabel "HTTP server"@en ;
+    dct:description "A semantic asset serialization can be requested by HTTP API."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    oslc_rm:elaborates req:REQ-007 .
+
+eoxreq:REQ-110
+    a cccev:Requirement ;
+    dct:identifier "REQ-110" ;
+    skos:prefLabel "External vocabulary federation"@en ;
+    dct:description "The SH should be able to federate other vocabularies from external SH."@en ;
+    dct:type shreq:CAT000 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-026 .
+
+eoxreq:REQ-111
+    a cccev:Requirement ;
+    dct:identifier "REQ-111" ;
+    skos:prefLabel "Automatic version redirection"@en ;
+    dct:description "A request broker should redirect depending on the version requested."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-019 .
+
+eoxreq:REQ-112
+    a cccev:Requirement ;
+    dct:identifier "REQ-112" ;
+    skos:prefLabel "Dereferenceable URI"@en ;
+    dct:description "Semantic asset should resolve to themselves with their URIs."@en ;
+    dct:type shreq:CAT001 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-040 .
+
+eoxreq:REQ-113
+    a cccev:Requirement ;
+    dct:identifier "REQ-113" ;
+    skos:prefLabel "CI automatic tests"@en ;
+    dct:description "Pull requests should automatically be tested with automatic tests."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-041 .
+
+eoxreq:REQ-114
+    a cccev:Requirement ;
+    dct:identifier "REQ-114" ;
+    skos:prefLabel "CI manual approbation"@en ;
+    dct:description "Pull requests must be manually approved by dedicated users."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:MUST .
+
+eoxreq:REQ-115
+    a cccev:Requirement ;
+    dct:identifier "REQ-115" ;
+    skos:prefLabel "Quality checks for external vocabularies"@en ;
+    dct:description "Federated catalog entries should be validated."@en ;
+    dct:type shreq:CAT007 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-043 .
+
+eoxreq:REQ-116
+    a cccev:Requirement ;
+    dct:identifier "REQ-116" ;
+    skos:prefLabel "SKOS quality checks"@en ;
+    dct:description "SKOS assets should be validated with qSKOS."@en ;
+    dct:type shreq:CAT007 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD .
+
+eoxreq:REQ-117
+    a cccev:Requirement ;
+    dct:identifier "REQ-117" ;
+    skos:prefLabel "Semantic versioning"@en ;
+    dct:description "The vocabulary versioning should follow semantic versioning."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-018 .
+
+eoxreq:REQ-118
+    a cccev:Requirement ;
+    dct:identifier "REQ-118" ;
+    skos:prefLabel "Lifecycle metadata"@en ;
+    dct:description "Semantic assets and concepts should be characterized by a life cycle status."@en ;
+    dct:type shreq:CAT002 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    oslc_rm:elaborates req:REQ-044 ;
+    skos:editorialNote "more info: https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/concept-status"@en .
+
+eoxreq:REQ-119
+    a cccev:Requirement ;
+    dct:identifier "REQ-119" ;
+    skos:prefLabel "Modification history"@en ;
+    dct:description "Each modification of an asset should be historicized"@en ;
+    dct:type shreq:CAT002 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    skos:editorialNote "append-only approach"@en, "ecosystem eddition process"@en .
+
+eoxreq:REQ-120
+    a cccev:Requirement ;
+    dct:identifier "REQ-120" ;
+    skos:prefLabel "Access to deprecated vocabulary versions"@en ;
+    dct:description "Retired content must be hidden but remain resolvable for audit."@en ;
+    dct:type shreq:CAT005 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:MUST ;
+    oslc_rm:elaborates req:REQ-045, req:REQ-046, eoxreq:REQ-118 ;
+    skos:editorialNote "builds on requirement #118"@en .
+
+eoxreq:REQ-121
+    a cccev:Requirement ;
+    dct:identifier "REQ-121" ;
+    skos:prefLabel "Git collaborative space for publication"@en ;
+    dct:description "Publication/modification should be done via collaborative Git pull request."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    skos:editorialNote "ecosystem eddition process"@en .
+
+eoxreq:REQ-122
+    a cccev:Requirement ;
+    dct:identifier "REQ-122" ;
+    skos:prefLabel "Git collaborative space for requests"@en ;
+    dct:description "Requests of publication/modification is done via collaborative Git issues."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    skos:editorialNote "ecosystem eddition process"@en .
+
+eoxreq:REQ-123
+    a cccev:Requirement ;
+    dct:identifier "REQ-123" ;
+    skos:prefLabel "Pre-formatted requests"@en ;
+    dct:description "Requests should follow pre-formatted templates."@en ;
+    dct:type shreq:CAT004 ;
+    adms:status status:DRAFT ;
+    shreq:normativeLevel shreq:SHOULD ;
+    skos:editorialNote "ecosystem eddition process"@en .

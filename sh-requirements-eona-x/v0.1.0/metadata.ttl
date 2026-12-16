@@ -1,0 +1,14 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix assettype: <http://publications.europa.eu/resource/authority/asset-classification/> .
+@prefix status: <http://publications.europa.eu/resource/authority/concept-status/> .
+
+<> a dcat:Dataset, adms:Asset ;
+    dcat:version "0.1.0" ;
+    dcterms:title "EONA-X Semantic Hub requirements"@en ;
+    dcterms:description "EONA-X requirements for a Semantic Hub, each elaborating generic Semantic Hub requirements."@en ;
+    dcat:type assettype:c_64714767 ;
+    adms:status status:CURRENT ;
+    dcterms:publisher [ a foaf:Agent ; foaf:name "EONA-X" ] .
