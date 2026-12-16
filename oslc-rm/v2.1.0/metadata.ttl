@@ -1,0 +1,19 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix assettype: <http://publications.europa.eu/resource/authority/asset-classification/> .
+@prefix status: <http://publications.europa.eu/resource/authority/concept-status/> .
+
+<> a dcat:Dataset, adms:Asset ;
+    dcat:version "2.1.0" ;
+    dcterms:title "OSLC Requirements Management (RM) Vocabulary"@en ;
+    dcterms:description "OASIS Standard of 21 June 2021 for OSLC Requirements Management 2.1: the Requirement and RequirementCollection classes and the relationships between requirements and other lifecycle artifacts. Bundled upstream copy."@en ;
+    dcat:type assettype:c_89b4bdb7 ;
+    adms:status status:CURRENT .
+
+<> dcterms:creator [ a foaf:Agent ; foaf:name "OASIS OSLC Open Project" ] .
+
+[] vann:preferredNamespacePrefix "oslc_rm" ;
+    vann:preferredNamespaceUri "http://open-services.net/ns/rm#" .
